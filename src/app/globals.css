@@ -1,5 +1,6 @@
 @import "tailwindcss" source("../");
 
+/* --------------------- Site Fonts ------------ */
 @theme inline {
   --color-paper: var(--paper);
   --color-ink: var(--ink);
@@ -8,6 +9,7 @@
   --font-mono: "Urbanist", sans-serif;
 }
 
+/* --------------------- Global Colors, Radius, and Spacing ------------ */
 :root {
   color-scheme: light;
   --paper: #f7f7f4;
@@ -25,6 +27,7 @@
   --space-section: 104px;
 }
 
+/* --------------------- Base Page Styles ------------ */
 * {
   box-sizing: border-box;
 }
@@ -42,6 +45,7 @@ body {
   font-size: 15px;
   line-height: 1.65;
 }
+/* --------------------- Site Background Texture ------------ */
 .site-shell {
   min-height: 100svh;
   isolation: isolate;
@@ -56,6 +60,7 @@ body {
     linear-gradient(rgb(255 255 255 / 50%), rgb(255 255 255 / 50%)),
     var(--canvas) url("/backgrounds/bg2.webp") center / cover no-repeat;
 }
+/* --------------------- Portfolio Entry Transition ------------ */
 ::view-transition-group(.portfolio-enter) {
   animation: none;
 }
@@ -84,6 +89,7 @@ body {
   background: var(--accent-fill);
   color: var(--on-accent);
 }
+/* --------------------- Entry Page Layout and Spotlight Button ------------ */
 .entry-page {
   display: grid;
   place-items: center;
@@ -142,6 +148,7 @@ body {
     transition: none;
   }
 }
+/* --------------------- Shared Link, Button, and Typography Defaults ------------ */
 a {
   cursor: pointer;
   color: inherit;
@@ -197,6 +204,7 @@ dl,
 dd {
   margin: 0;
 }
+/* --------------------- Page Width and Accessibility Links ------------ */
 .container {
   width: min(var(--container), calc(100% - 112px));
   margin-inline: auto;
@@ -222,6 +230,7 @@ dd {
 .skip-link:focus {
   transform: translateY(0);
 }
+/* --------------------- Header and Navigation ------------ */
 .site-header {
   --header-bg: #252922;
   --ink: #f7f7f2;
@@ -292,6 +301,7 @@ dd {
 .site-header nav a:hover::after {
   transform: scaleX(1);
 }
+/* --------------------- Hero Layout, Name, and Portrait ------------ */
 .hero {
   padding-top: 52px;
 }
@@ -446,6 +456,7 @@ dd {
   color: var(--muted);
   font-size: 15px;
 }
+/* --------------------- Shared Button Styles ------------ */
 .button {
   display: inline-flex;
   justify-content: center;
@@ -513,6 +524,7 @@ dd {
 .hero-intro .button {
   margin-top: 30px;
 }
+/* --------------------- Hero Profile and Experience ------------ */
 .hero-profile {
   padding-top: 10px;
   max-width: 410px;
@@ -567,6 +579,7 @@ dd {
   max-width: 710px;
   line-height: 1.85;
 }
+/* --------------------- Section Headings and Spacing ------------ */
 .section {
   padding-top: var(--space-section);
 }
@@ -586,6 +599,7 @@ dd {
   line-height: 1.8;
   margin-top: 14px;
 }
+/* --------------------- Tech Stack ------------ */
 .stack-table {
   border-top: 1px solid var(--ink);
 }
@@ -654,6 +668,7 @@ dd {
   opacity: 1;
   visibility: visible;
 }
+/* --------------------- Featured Project and Media Frame ------------ */
 .featured-project {
   display: grid;
   grid-template-columns: 1.6fr 1fr;
@@ -701,6 +716,7 @@ dd {
   text-align: center;
   letter-spacing: 0.035em;
 }
+/* --------------------- Gallery Document and Spreadsheet Previews ------------ */
 .document-overview {
   color-scheme: light;
   --ink: #242824;
@@ -883,6 +899,7 @@ dd {
   line-clamp: 2;
   overflow: hidden;
 }
+/* --------------------- Project Summary and Links ------------ */
 .featured-copy {
   align-self: center;
 }
@@ -932,6 +949,7 @@ dd {
   margin-top: 22px;
   max-width: 310px;
 }
+/* --------------------- Project Rows and Expanded State ------------ */
 .project-index {
   border-top: 1px solid var(--line);
 }
@@ -1058,6 +1076,7 @@ dd {
     transform: translateY(0);
   }
 }
+/* --------------------- Work Gallery Grid and Filters ------------ */
 .work-gallery {
   padding-top: 72px;
 }
@@ -1141,6 +1160,7 @@ dd {
     flex-basis: 100%;
   }
 }
+/* --------------------- Work Gallery Artifact Cards and Preview Button ------------ */
 .gallery-preview {
   padding: 0;
   display: block;
@@ -1218,6 +1238,7 @@ dd {
   font-size: 13px;
   line-height: 1.8;
 }
+/* --------------------- Gallery Source Code Preview ------------ */
 .repository-overview {
   --repo-text: #edf2e8;
   --repo-muted: #bdcdbf;
@@ -1464,6 +1485,7 @@ dd {
     gap: 8px 12px;
   }
 }
+/* --------------------- Gallery Web App Preview ------------ */
 .web-overview {
   color-scheme: light;
   --accent: var(--accent-fill);
@@ -1685,6 +1707,7 @@ dd {
     padding: 14px;
   }
 }
+/* --------------------- Gallery Website Preview ------------ */
 .site-overview {
   --site-ink: #533b2b;
   --site-line: #d3b99d;
@@ -1815,6 +1838,7 @@ dd {
   padding-right: 65px;
   font-size: 7px;
 }
+/* --------------------- Gallery Links and Empty State ------------ */
 .artifact-links {
   display: flex;
   flex-wrap: wrap;
@@ -1832,6 +1856,7 @@ dd {
   padding-block: 24px;
   color: var(--muted);
 }
+/* --------------------- Gallery Dialog, Video, and Full-Size Images ------------ */
 .preview-dialog {
   padding: 0;
   border: 1px solid var(--line);
@@ -1898,6 +1923,7 @@ dd {
 .dialog-inner > .preview-note {
   font-size: 11px;
 }
+/* --------------------- Contact Section ------------ */
 .contact-section {
   --ink: #f7f7f2;
   --muted: #dfcbd2;
@@ -1988,6 +2014,7 @@ dd {
 .social-link > .eyebrow {
   font-size: 9px;
 }
+/* --------------------- Footer ------------ */
 .footer {
   display: flex;
   align-items: center;
@@ -2005,6 +2032,7 @@ dd {
   place-items: center;
   min-height: 44px;
 }
+/* --------------------- Project Detail Page ------------ */
 .project-detail {
   padding-top: 36px;
 }
@@ -2062,6 +2090,7 @@ dd {
 .main-project-preview > .media-empty {
   min-height: 480px;
 }
+/* --------------------- Project Detail Gallery Sidebar ------------ */
 .work-gallery-sidebar {
   min-width: 0;
   padding-top: 0;
@@ -2120,6 +2149,7 @@ dd {
   right: 6px;
   bottom: 6px;
 }
+/* --------------------- Project Detail Content and Live Links ------------ */
 .detail-content {
   display: grid;
   grid-template-columns: 1fr 2fr;
@@ -2183,6 +2213,7 @@ dd {
   min-height: 100px;
   font-size: 12px;
 }
+/* --------------------- 404 Page ------------ */
 .not-found {
   padding-block: 90px;
   min-height: 70vh;
@@ -2200,6 +2231,7 @@ dd {
   margin-top: 30px;
 }
 
+/* --------------------- Site-Wide Responsive Layout ------------ */
 @media (min-width: 1600px) {
   .container {
     width: min(var(--container), calc(100% - 160px));
@@ -2659,6 +2691,7 @@ dd {
   }
 }
 
+/* --------------------- More About My Work Grid ------------ */
 .portfolio-directory {
   margin-top: var(--space-section);
 }
@@ -2668,6 +2701,7 @@ dd {
   grid-template-rows: repeat(3, 1fr);
   gap: 12px 20px;
 }
+/* --------------------- Directory Cards - Radius, Colors, and Text Sizes ------------ */
 .directory-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -2688,7 +2722,7 @@ dd {
   background: var(--accent-fill);
 }
 .directory-card:is(:hover, :focus-visible)
-  :is(.directory-card-copy h3, .directory-card-copy p, .directory-arrow) {
+  :is(.directory-card-copy h3, .directory-card-copy p) {
   color: var(--on-accent);
 }
 .directory-card h3 {
@@ -2701,17 +2735,24 @@ dd {
   font-size: 14px;
   line-height: 1.55;
 }
+/* --------------------- Work Gallery Card ------------ */
 .directory-card-featured {
+  --directory-arrow-color: var(--paper);
   grid-row: span 3;
   align-content: start;
   padding: clamp(20px, 2.5vw, 32px);
   border-radius: 7px;
-  background: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  background: color-mix(in srgb, var(--ink) 100%, var(--paper));
 }
+.directory-card-featured .directory-card-copy :is(h3, p) {
+  color: var(--paper);
+}
+
 .directory-card-featured h3 {
   font-size: 23px;
   letter-spacing: -0.045em;
 }
+/* --------------------- Work Gallery Card Layers and Shadows ------------ */
 .directory-preview {
   --preview-step: clamp(17px, 2.4vw, 34px);
 
@@ -2770,6 +2811,7 @@ dd {
 .directory-preview-repository .repository-overview.compact .repository-footnote {
   padding: 10px 0 0;
 }
+/* --------------------- Work Gallery Card Hover Animation ------------ */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .directory-card-featured:hover
     :is(.directory-preview-image, .directory-preview-repository) {
@@ -2797,12 +2839,14 @@ dd {
   }
 }
 .directory-arrow {
-  color: var(--accent);
+  color: var(--directory-arrow-color, var(--accent));
   transition: transform var(--duration);
 }
 .directory-card:is(:hover, :focus-visible) .directory-arrow {
+  color: var(--directory-arrow-color, var(--on-accent));
   transform: translateX(4px);
 }
+/* --------------------- Work Gallery, Certifications, Education, and Social Media Pages ------------ */
 .portfolio-section-page {
   padding-block: 40px 64px;
   min-height: calc(100svh - 200px);
@@ -2876,6 +2920,7 @@ dd {
   }
 }
 
+/* --------------------- API Test Page ------------ */
 .entry-page-content {
   width: min(100%, 1040px);
 }
@@ -2930,6 +2975,7 @@ dd {
   color: var(--muted);
   font-size: 11px;
 }
+/* --------------------- API Test Endpoint and Buttons ------------ */
 .entry-request-bar {
   display: flex;
   gap: 12px;
@@ -2998,6 +3044,7 @@ dd {
   outline: 2px solid var(--accent);
   outline-offset: -3px;
 }
+/* --------------------- API Test Tabs and JSON Editor ------------ */
 .entry-panes {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3080,6 +3127,7 @@ dd {
 .entry-json-editor textarea:disabled {
   opacity: 0.65;
 }
+/* --------------------- API Test Response ------------ */
 .entry-response {
   display: flex;
   flex-direction: column;
@@ -3123,6 +3171,7 @@ dd {
 .entry-continue {
   padding: 0 20px 20px;
 }
+/* --------------------- API Test Documentation and Skip Button ------------ */
 .entry-documentation {
   display: grid;
   grid-template-columns: 1fr 1fr;
