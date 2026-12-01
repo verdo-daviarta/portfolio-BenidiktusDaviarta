@@ -1,5 +1,6 @@
 import { test, expect } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
+import { certifications } from "../src/data/certifications";
 import { gallery } from "../src/data/gallery";
 import { portfolioSections } from "../src/data/portfolio-sections";
 
@@ -32,11 +33,41 @@ for (const width of [390, 768, 1440]) {
         await page.keyboard.press("Escape");
       }
       if (section.slug === "certifications") {
-        await expect(
-          page.getByText("Certificates have not been added yet.", {
+        const records = page.locator(".credential-record");
+        await expect(records).toHaveCount(certifications.length);
+        await page.getByRole("button", { name: "SAP", exact: true }).click();
+        await expect(records).toHaveCount(2);
+        for (const certificate of certifications.filter(
+          ({ category }) => category === "SAP",
+        )) {
+          const preview = page.getByRole("button", {
+            name: `Preview ${certificate.title}`,
             exact: true,
-          }),
-        ).toBeVisible();
+          });
+          await expect(
+            page.getByRole("link", { name: `Verify ${certificate.title}` }),
+          ).toHaveAttribute("href", certificate.verificationUrl);
+          await preview.click();
+          const dialog = page.getByRole("dialog", { name: certificate.title });
+          await expect(dialog.getByRole("img")).toBeVisible();
+          await page.keyboard.press("Escape");
+          await expect(dialog).toBeHidden();
+          await expect(preview).toBeFocused();
+        }
+        await page.getByRole("button", { name: "ISO Standards" }).click();
+        await expect(records).toHaveCount(2);
+        for (const certificate of certifications.filter(
+          ({ category }) => category === "ISO Standards",
+        )) {
+          await expect(
+            page.getByRole("link", { name: `Preview ${certificate.title}` }),
+          ).toHaveAttribute("href", certificate.verificationUrl);
+          const pdf = await page.request.get(certificate.verificationUrl);
+          expect(pdf.ok()).toBe(true);
+          expect(pdf.headers()["content-type"]).toContain("application/pdf");
+        }
+        await page.getByRole("button", { name: "All", exact: true }).click();
+        await expect(records).toHaveCount(certifications.length);
       }
       expect(
         await page.evaluate(

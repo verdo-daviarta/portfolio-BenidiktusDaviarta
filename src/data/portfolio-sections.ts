@@ -12,8 +12,8 @@ export const portfolioSections = [
   {
     slug: "certifications",
     title: "Certifications",
-    description: "Certificates and credentials.",
-    preview: "Certificates will be added here.",
+    description: "SAP course certificates and ISO awareness training records.",
+    preview: "SAP courses and ISO awareness training.",
   },
   {
     slug: "education",
@@ -36,14 +36,6 @@ export const workGalleryPreview = {
   repository: gallery.find((item) => item.id === "automation-source")
     ?.repositoryPreview,
 };
-
-export const certifications: {
-  title: string;
-  issuer: string;
-  issued: string;
-  image: string | null;
-  credentialUrl: string | null;
-}[] = [];
 
 export const socialProfiles = [
   { name: "LinkedIn", url: profile.linkedin },

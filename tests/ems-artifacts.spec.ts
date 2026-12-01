@@ -107,7 +107,7 @@ for (const width of [390, 768, 1440]) {
       const card = trigger.locator(".repository-overview.compact");
       await expect(card).toBeVisible();
       await trigger.hover();
-      await expect(card).toHaveCSS("background-color", "rgb(28, 48, 40)");
+      await expect(card).toHaveCSS("background-color", "rgb(255, 255, 255)");
       await expect(
         card.getByText("EMS QA Automation", { exact: true }),
       ).toBeVisible();
@@ -139,7 +139,10 @@ for (const width of [390, 768, 1440]) {
       await expect(trigger.locator("a, button, [tabindex]")).toHaveCount(0);
       await trigger.click();
       const dialog = page.getByRole("dialog");
-      await expect(dialog.locator(".repository-overview")).toBeVisible();
+      await expect(dialog.locator(".repository-overview")).toHaveCSS(
+        "background-color",
+        "rgb(255, 255, 255)",
+      );
       await expect(dialog.locator(".repository-file-path")).toHaveText(
         item.repositoryPreview!.snippet.path,
       );
