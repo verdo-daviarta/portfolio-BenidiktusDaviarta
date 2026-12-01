@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CertificationGallery } from "@/components/certification-gallery";
+import { CredentialGallery } from "@/components/credential-gallery";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ProjectGallery } from "@/components/project-gallery";
-import { portfolioSections, socialProfiles } from "@/data/portfolio-sections";
-import { profile } from "@/data/profile";
+import { SocialProfileCards } from "@/components/social-profile-cards";
+import { certifications } from "@/data/certifications";
+import { educationDocuments } from "@/data/education";
+import { portfolioSections } from "@/data/portfolio-sections";
 
 type Props = { params: Promise<{ section: string }> };
 
@@ -45,28 +47,19 @@ export default async function PortfolioSection({ params }: Props) {
                 <h1>{entry.title}</h1>
                 <p className="section-description">{entry.description}</p>
               </header>
-              {section === "certifications" && <CertificationGallery />}
+              {section === "certifications" && (
+                <CredentialGallery
+                  credentials={certifications}
+                  filterLabel="Filter certifications"
+                />
+              )}
               {section === "education" && (
-                <article className="education-record">
-                  <h2>{profile.education}</h2>
-                  <p>{profile.name}</p>
-                </article>
+                <CredentialGallery
+                  credentials={educationDocuments}
+                  className="education-gallery"
+                />
               )}
-              {section === "social-media" && (
-                <div className="social-profile-list">
-                  {socialProfiles.map((social) => (
-                    <a
-                      key={social.name}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <h2>{social.name}</h2>
-                      <span>Visit profile</span>
-                    </a>
-                  ))}
-                </div>
-              )}
+              {section === "social-media" && <SocialProfileCards />}
             </>
           )}
         </div>

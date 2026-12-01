@@ -1,6 +1,7 @@
 import { test, expect } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 import { certifications } from "../src/data/certifications";
+import { educationDocuments } from "../src/data/education";
 import { gallery } from "../src/data/gallery";
 import { portfolioSections } from "../src/data/portfolio-sections";
 
@@ -68,6 +69,21 @@ for (const width of [390, 768, 1440]) {
         }
         await page.getByRole("button", { name: "All", exact: true }).click();
         await expect(records).toHaveCount(certifications.length);
+      }
+      if (section.slug === "education") {
+        const titles = page.locator(".credential-record h2");
+        await expect(titles).toHaveText(
+          educationDocuments.map(({ title }) => title),
+        );
+        await expect(page.locator(".gallery-filters")).toHaveCount(0);
+        for (const { title, verificationUrl } of educationDocuments) {
+          await expect(
+            page.getByRole("link", { name: `Preview ${title}` }),
+          ).toHaveAttribute("href", verificationUrl);
+          const pdf = await page.request.get(verificationUrl);
+          expect(pdf.ok()).toBe(true);
+          expect(pdf.headers()["content-type"]).toContain("application/pdf");
+        }
       }
       expect(
         await page.evaluate(

@@ -2,58 +2,62 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { certifications } from "@/data/certifications";
+import type { Credential } from "@/data/credentials";
 import { Icon } from "./icons";
 
-type Certificate = (typeof certifications)[number];
-
-const categories = Array.from(
-  new Set(certifications.map((certificate) => certificate.category)),
-);
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium",
   timeZone: "UTC",
 });
 
-export function CertificationGallery() {
-  const [category, setCategory] = useState<Certificate["category"] | null>(
-    null,
-  );
-  const [selected, setSelected] = useState<Certificate | null>(null);
+export function CredentialGallery({
+  credentials,
+  filterLabel,
+  className,
+}: {
+  credentials: Credential[];
+  filterLabel?: string;
+  className?: string;
+}) {
+  const [category, setCategory] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Credential | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const categories = [...new Set(credentials.map((item) => item.category))];
   const visibleCertificates = category
-    ? certifications.filter((certificate) => certificate.category === category)
-    : certifications;
+    ? credentials.filter((certificate) => certificate.category === category)
+    : credentials;
 
   useEffect(() => {
     if (selected) dialogRef.current?.showModal();
   }, [selected]);
 
   return (
-    <div>
-      <div
-        className="gallery-filters credential-filters"
-        role="group"
-        aria-label="Filter certifications"
-      >
-        <button
-          type="button"
-          aria-pressed={category === null}
-          onClick={() => setCategory(null)}
+    <div className={className}>
+      {filterLabel && (
+        <div
+          className="gallery-filters credential-filters"
+          role="group"
+          aria-label={filterLabel}
         >
-          All
-        </button>
-        {categories.map((filter) => (
           <button
-            key={filter}
             type="button"
-            aria-pressed={category === filter}
-            onClick={() => setCategory(filter)}
+            aria-pressed={category === null}
+            onClick={() => setCategory(null)}
           >
-            {filter}
+            All
           </button>
-        ))}
-      </div>
+          {categories.map((filter) => (
+            <button
+              key={filter}
+              type="button"
+              aria-pressed={category === filter}
+              onClick={() => setCategory(filter)}
+            >
+              {filter}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="credential-grid">
         {visibleCertificates.map((certificate) => (
           <article className="credential-record" key={certificate.id}>

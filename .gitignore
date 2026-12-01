@@ -41,6 +41,9 @@ yarn-error.log*
 /test-results/
 /playwright-report/
 
+# Original education scans contain personal details. The site uses public/education.
+/images/Education/
+
 # vercel
 .vercel
 

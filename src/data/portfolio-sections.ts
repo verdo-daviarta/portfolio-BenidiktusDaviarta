@@ -1,5 +1,4 @@
 import { gallery } from "./gallery";
-import { profile } from "./profile";
 
 export const portfolioSections = [
   {
@@ -12,20 +11,22 @@ export const portfolioSections = [
   {
     slug: "certifications",
     title: "Certifications",
-    description: "SAP course certificates and ISO awareness training records.",
+    description:
+      "I pursued these certifications to support my work, complement my studies, and build my skills through independent learning.",
     preview: "SAP courses and ISO awareness training.",
   },
   {
     slug: "education",
     title: "Education",
-    description: profile.education,
-    preview: profile.education,
+    description:
+      "My academic records from Gunadarma University, from undergraduate study in Management to graduate study in Information Systems Management.",
+    preview: "Bachelor’s and master’s records from Gunadarma University.",
   },
   {
     slug: "social-media",
     title: "Social media",
-    description: "Find my professional profile and source code.",
-    preview: "LinkedIn / GitHub",
+    description: "Find me on Instagram, Threads, and LinkedIn.",
+    preview: "Instagram / Threads / LinkedIn",
   },
 ] as const;
 
@@ -36,8 +37,3 @@ export const workGalleryPreview = {
   repository: gallery.find((item) => item.id === "automation-source")
     ?.repositoryPreview,
 };
-
-export const socialProfiles = [
-  { name: "LinkedIn", url: profile.linkedin },
-  { name: "GitHub", url: profile.github },
-];

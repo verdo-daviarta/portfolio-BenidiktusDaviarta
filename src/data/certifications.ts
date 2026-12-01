@@ -1,16 +1,6 @@
-type Certification = {
-  id: string;
-  title: string;
-  issuer: string;
-  category: "SAP" | "ISO Standards";
-  date: string;
-  dateLabel: "Issued" | "Training date";
-  image: { src: string; width: number; height: number };
-  format: "image" | "pdf";
-  verificationUrl: string;
-};
+import type { Credential } from "./credentials";
 
-export const certifications: Certification[] = [
+export const certifications: Credential[] = [
   {
     id: "sap-overview",
     title: "SAP01 – SAP Overview",
