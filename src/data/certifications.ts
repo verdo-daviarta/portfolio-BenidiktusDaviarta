@@ -63,4 +63,19 @@ export const certifications: Credential[] = [
     format: "pdf",
     verificationUrl: "/certifications/iso-14001.pdf",
   },
+  {
+    id: "juaracoding-sqa",
+    title: "Bootcamp Software Quality Assurance",
+    issuer: "Juara Coding · PT Danamas Insan Kreasi Andalan",
+    category: "Software Quality Assurance",
+    date: "2024-03-22",
+    dateLabel: "Issued",
+    image: {
+      src: "/certifications/juaracoding-sqa.webp",
+      width: 960,
+      height: 679,
+    },
+    format: "pdf",
+    verificationUrl: "/certifications/juaracoding-sqa.pdf",
+  },
 ];

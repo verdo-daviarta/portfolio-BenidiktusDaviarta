@@ -84,10 +84,6 @@ export function ProjectList({ projects }: { projects: Project[] }) {
                     >
                       Project overview <Icon />
                     </Link>
-                    <p className="confidential-note">
-                      This overview uses the professional context provided for
-                      the portfolio.
-                    </p>
                   </div>
                 </div>
               )}

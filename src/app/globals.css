@@ -524,6 +524,32 @@ dd {
 .hero-intro .button {
   margin-top: 30px;
 }
+/* Shrinks to the longest role line so Resume's right edge ends where the text ends. */
+.hero-meta {
+  width: fit-content;
+  max-width: 100%;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 12px;
+}
+.hero-actions .button {
+  flex: 1;
+}
+/* Transparent border matches the outline's 1px so both buttons are exactly equal. */
+.hero-actions .button-dark {
+  border: 1px solid transparent;
+}
+/* Outline keeps Resume secondary to the primary "Review my projects" action. */
+.button-outline {
+  border: 1px solid #242824;
+  color: #242824;
+}
+.button-outline:hover {
+  background: #242824;
+  color: var(--on-accent);
+}
 /* --------------------- Hero Profile and Experience ------------ */
 .hero-profile {
   padding-top: 10px;

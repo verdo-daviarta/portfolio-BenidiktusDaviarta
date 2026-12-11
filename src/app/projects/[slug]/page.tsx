@@ -91,7 +91,6 @@ export default async function ProjectPage({
         <Link className="text-link back-link" href="/portfolio#projects">
           <span>←</span> All selected work
         </Link>
-        <p className="eyebrow">Project overview</p>
         <h1>
           {project.title}
           <span>.</span>

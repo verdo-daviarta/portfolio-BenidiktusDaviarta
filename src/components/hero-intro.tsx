@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/data/profile";
-import { Icon } from "./icons";
 
 export function HeroIntro() {
   const [showPortrait, setShowPortrait] = useState(false);
@@ -65,14 +64,25 @@ export function HeroIntro() {
             </span>
           </button>
         </h1>
-        <p className="hero-role">
-          {profile.role}
-          <br />
-          <span>{profile.secondaryRole}</span>
-        </p>
-        <a className="button button-dark" href="#projects">
-          Review my projects <Icon />
-        </a>
+        <div className="hero-meta">
+          <p className="hero-role">
+            {profile.role}
+            <br />
+            <span>{profile.secondaryRole}</span>
+          </p>
+          <div className="hero-actions">
+            <a className="button button-dark" href="#projects">
+              Review my projects
+            </a>
+            <a
+              className="button button-outline"
+              href="/Benidiktus_Daviarta_CV_2026.pdf"
+              download
+            >
+              Resume
+            </a>
+          </div>
+        </div>
       </div>
       <div
         id="hero-portrait-panel"
